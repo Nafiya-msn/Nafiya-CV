@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Nafiya P M | Frontend Developer</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            background: #e9e9e9;
+            color: #1f1f1f;
+            line-height: 1.6;
+        }
+
+        .cv-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 42px 48px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        /* HEADER */
+
+        .header {
+            border-bottom: 2px solid #171717;
+            padding-bottom: 24px;
+            margin-bottom: 26px;
+        }
+
+        .name {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #111111;
+        }
+
+        .role {
+            margin-top: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #555555;
+            letter-spacing: 0.3px;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-top: 15px;
+            font-size: 11px;
+            color: #444444;
+        }
+
+        .contact span {
+            white-space: nowrap;
+        }
+
+        .contact a {
+            color: #222222;
+            text-decoration: none;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            margin-bottom: 23px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: #111111;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #d4d4d4;
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            font-size: 11.5px;
+            color: #444444;
+            text-align: justify;
+            line-height: 1.75;
+        }
+
+        /* SKILLS */
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px 25px;
+        }
+
+        .skill-category {
+            font-size: 11px;
+            color: #444444;
+        }
+
+        .skill-category strong {
+            display: block;
+            margin-bottom: 2px;
+            color: #1a1a1a;
+            font-size: 11px;
+        }
+
+        /* PROJECTS */
+
+        .project {
+            margin-bottom: 15px;
+        }
+
+        .project:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #151515;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+            font-size: 9.5px;
+        }
+
+        .project-links a {
+            color: #333333;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid #999999;
+        }
+
+        .project-description {
+            margin-top: 3px;
+            font-size: 10.5px;
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        /* EDUCATION */
+
+        .education-item {
+            margin-bottom: 9px;
+        }
+
+        .education-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1b1b1b;
+        }
+
+        .education-subtitle {
+            font-size: 10.5px;
+            color: #555555;
+        }
+
+        /* TRAINING */
+
+        .training-item {
+            font-size: 11px;
+            color: #444444;
+        }
+
+        .training-item strong {
+            color: #1a1a1a;
+        }
+
+        /* LINKS */
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .link-card {
+            padding: 9px 12px;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+
+        .link-card span {
+            display: block;
+            font-size: 9px;
+            color: #777777;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .link-card a {
+            display: block;
+            margin-top: 2px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #222222;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        /* PRINT */
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .cv-container {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 35px 40px;
+                box-shadow: none;
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .cv-container {
+                width: 100%;
+                margin: 0;
+                padding: 30px 25px;
+            }
+
+            .skills {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="cv-container">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <h1 class="name">Nafiya P M</h1>
+
+            <p class="role">
+                Frontend Developer | Full Stack Developer
+            </p>
+
+            <div class="contact">
+
+                <span>Dubai, Deira</span>
+
+                <span>0568823138</span>
+
+                <span>
+                    <a href="mailto:nafianas98@gmail.com">
+                        nafianas98@gmail.com
+                    </a>
+                </span>
+
+                <span>
+                    <a href="https://github.com/Nafiya-msn" target="_blank">
+                        GitHub
+                    </a>
+                </span>
+
+                <span>
+                    <a href="https://www.linkedin.com/in/nafiya-nafi-8144b1383" target="_blank">
+                        LinkedIn
+                    </a>
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROFESSIONAL SUMMARY -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Professional Summary
+            </h2>
+
+            <p class="summary">
+                Motivated Frontend Developer and Full Stack Developer with hands-on
+                experience in building responsive and user-focused web applications.
+                Skilled in modern frontend technologies including HTML, CSS,
+                JavaScript, React.js and Bootstrap, with practical knowledge of
+                backend development using Node.js, Express.js and MongoDB.
+                Experienced in developing full-stack projects, REST APIs,
+                responsive user interfaces and integrating frontend applications
+                with backend services. Passionate about creating clean,
+                scalable and visually engaging web experiences while continuously
+                improving technical and problem-solving skills.
+            </p>
+
+        </section>
+
+
+        <!-- TECHNICAL SKILLS -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Technical Skills
+            </h2>
+
+            <div class="skills">
+
+                <div class="skill-category">
+                    <strong>Frontend</strong>
+                    HTML5, CSS3, JavaScript, React.js
+                </div>
+
+                <div class="skill-category">
+                    <strong>Styling</strong>
+                    Bootstrap, Tailwind CSS, Responsive Design
+                </div>
+
+                <div class="skill-category">
+                    <strong>Backend</strong>
+                    Node.js, Express.js, REST APIs
+                </div>
+
+                <div class="skill-category">
+                    <strong>Database</strong>
+                    MongoDB, MongoDB Atlas
+                </div>
+
+                <div class="skill-category">
+                    <strong>Tools</strong>
+                    Git, GitHub, VS Code, Postman
+                </div>
+
+                <div class="skill-category">
+                    <strong>Concepts</strong>
+                    API Integration, CRUD, Authentication
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Projects
+            </h2>
+
+
+            <div class="project">
+
+                <div class="project-header">
+
+                    <h3 class="project-name">
+                        RestaurantPro — Restaurant Management System
+                    </h3>
+
+                    <div class="project-links">
+                        <a href="#" target="_blank">Live Demo</a>
+                        <a href="#" target="_blank">GitHub</a>
+                        <a href="#" target="_blank">Backend API</a>
+                    </div>
+
+                </div>
+
+                <p class="project-description">
+                    Full-stack restaurant management platform designed to manage
+                    restaurant operations and customer interactions. Includes menu
+                    management, online ordering, reservations, customer management,
+                    loyalty features, feedback and role-based functionality.
+                    Built with React.js, Node.js, Express.js and MongoDB.
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <div class="project-header">
+
+                    <h3 class="project-name">
+                        Personal Portfolio
+                    </h3>
+
+                    <div class="project-links">
+                        <a href="#" target="_blank">Live Demo</a>
+                        <a href="#" target="_blank">GitHub</a>
+                    </div>
+
+                </div>
+
+                <p class="project-description">
+                    Responsive personal developer portfolio showcasing technical
+                    skills, projects, education and professional profile with a
+                    modern user interface and responsive design.
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <div class="project-header">
+
+                    <h3 class="project-name">
+                        To-Do List App
+                    </h3>
+
+                    <div class="project-links">
+                        <a href="#" target="_blank">Live Demo</a>
+                        <a href="#" target="_blank">GitHub</a>
+                        <a href="#" target="_blank">Backend API</a>
+                    </div>
+
+                </div>
+
+                <p class="project-description">
+                    Task management application that allows users to create, update,
+                    complete and delete tasks. Developed with a responsive frontend
+                    and backend API integration for managing application data.
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <div class="project-header">
+
+                    <h3 class="project-name">
+                        Minesweeper
+                    </h3>
+
+                    <div class="project-links">
+                        <a href="#" target="_blank">Live Demo</a>
+                        <a href="#" target="_blank">GitHub</a>
+                    </div>
+
+                </div>
+
+                <p class="project-description">
+                    Interactive browser-based Minesweeper game featuring dynamic
+                    gameplay, mine detection and responsive user interactions.
+                    Built using HTML, CSS and JavaScript.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Education
+            </h2>
+
+            <div class="education-item">
+
+                <div class="education-title">
+                    Bachelor of Computer Applications (BCA)
+                </div>
+
+            </div>
+
+            <div class="education-item">
+
+                <div class="education-title">
+                    Higher Secondary — Bio Science
+                </div>
+
+                <div class="education-subtitle">
+                    Madin Academy
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAINING -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Training
+            </h2>
+
+            <div class="training-item">
+                <strong>Full Stack Development</strong> — Entri
+            </div>
+
+        </section>
+
+
+        <!-- LINKS -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Links
+            </h2>
+
+            <div class="links-grid">
+
+                <div class="link-card">
+
+                    <span>Live Demo</span>
+
+                    <a href="#" target="_blank">
+                        Add your deployed project link
+                    </a>
+
+                </div>
+
+                <div class="link-card">
+
+                    <span>GitHub</span>
+
+                    <a href="https://github.com/Nafiya-msn" target="_blank">
+                        github.com/Nafiya-msn
+                    </a>
+
+                </div>
+
+                <div class="link-card">
+
+                    <span>Backend API</span>
+
+                    <a href="#" target="_blank">
+                        Add your backend API link
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
